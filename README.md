@@ -216,7 +216,7 @@ Submit text that names the product and gives no price, then `dispute` and `judge
 
 ### Example: appeal
 
-After `judge`, the worker (or client) calls `appeal` with a statement and exactly 10% of the escrow attached. For a 1 GEN job, enter `0.1` in **Value (GEN)**. `required_appeal_bond("1")` returns the same amount in wei.
+After `judge`, the worker (or client) calls `appeal` with a statement and exactly 10% of the escrow attached. `required_appeal_bond("1")` returns that amount in wei. Studio's **Value (GEN)** box accepts whole numbers only, so to try an appeal there, open the job with `10` GEN and attach a bond of `1`.
 
 Anyone can then call `resolve_appeal("1")`. That second judgment settles the escrow and pays the bond.
 
