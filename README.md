@@ -258,6 +258,7 @@ Windows must be at least 60 seconds so a Studio walkthrough can use short clocks
 - `split` is always 50/50. Work that is 30% or 70% complete receives the same split.
 - Prompt injection is mitigated, not solved. A model can still be misled by the text it reads.
 - After the grace period, a dead link leaves the model judging text alone. That is no better for the worker than submitting the same text without a link, but the instruction to ignore claims about the link relies on the model following it.
+- A page can answer different validators differently, for example by loading for some and failing for others. Validators then disagree, and the 24-hour rule does not help because the link is not dead for everyone. This can stall a first judgment. It can also stall a client's appeal past 72 hours, which lets an earlier `release` stand. Asking for the work as inline text avoids this.
 - A first judgment has no expiry. If validators never agree on a disputed job, it can be retried but the escrow stays locked.
 - URL content is read at judgment time. If the worker edits the page after submitting, validators see the later page. Inline text is the stable option.
 - The contract fetches URLs with HTTP GET. Heavy client-side pages may arrive as thin HTML. Put the actual work in the submitted text when that matters.
