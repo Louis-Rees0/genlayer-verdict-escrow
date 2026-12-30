@@ -62,9 +62,10 @@ def test_judge_split_for_partial_delivery(direct_vm, direct_deploy, direct_alice
     contract.judge(job_id)
     job = contract.get_job(job_id)
     assert job["verdict"] == "split"
-    assert job["worker_bps"] == 6000
+    # The 6000 bps score picks the verdict. The verdict alone sets the payout.
+    assert job["worker_bps"] == 5000
     preview = contract.preview_payout(job_id)
-    assert preview["worker_amount"] == (AMOUNT * 6000) // 10000
+    assert preview["worker_amount"] == AMOUNT // 2
     assert preview["client_amount"] == AMOUNT - preview["worker_amount"]
 
 
@@ -222,7 +223,7 @@ def test_validator_disagrees_when_bucket_changes(
     assert direct_vm.run_validator() is False
 
 
-def test_validator_accepts_nearby_split_scores(
+def test_validator_accepts_different_scores_with_same_verdict(
     direct_vm, direct_deploy, direct_alice, direct_bob
 ):
     contract = direct_deploy("contracts/verdict_escrow.py")
@@ -231,7 +232,7 @@ def test_validator_accepts_nearby_split_scores(
     contract.judge(job_id)
 
     direct_vm.clear_mocks()
-    mock_scores(direct_vm, [2, 1, 1])  # 7000 bps, still split, within 1500
+    mock_scores(direct_vm, [2, 1, 1])  # 7000 bps, still split
     assert direct_vm.run_validator() is True
 
 
